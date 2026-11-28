@@ -1,0 +1,74 @@
+/**app.wxss 全局样式**/
+page {
+  background: #f6f7fb;
+  font-size: 28rpx;
+  color: #1f2330;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* 通用卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 6rpx 24rpx rgba(31, 42, 80, 0.06);
+}
+
+/* 通用主按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #ffffff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+}
+.btn-primary::after {
+  border: none;
+}
+.btn-primary[disabled] {
+  opacity: 0.5;
+  color: #ffffff;
+}
+
+/* 通用次按钮 */
+.btn-ghost {
+  background: #eef0ff;
+  color: #4f46e5;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+}
+.btn-ghost::after {
+  border: none;
+}
+
+/* 页面容器 */
+.page-wrap {
+  padding: 24rpx 32rpx 48rpx;
+  box-sizing: border-box;
+}
+
+/* 空状态 */
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 40rpx;
+  color: #8a8f99;
+}
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+.empty-text {
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+  text-align: center;
+  line-height: 1.6;
+}
+.empty-box .btn-primary {
+  margin-top: 28rpx;
+}

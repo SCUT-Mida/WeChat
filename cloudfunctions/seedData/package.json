@@ -1,0 +1,9 @@
+{
+  "name": "seedData",
+  "version": "1.0.0",
+  "description": "初始化数据库:创建 topics/videos/resources 集合并灌入 AI Infra 示例数据。只需手动运行一次(也支持从小程序端空状态页一键调用)",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

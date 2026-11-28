@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/videos/videos",
+    "pages/resources/resources",
+    "pages/play/play"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f6f7fb",
+    "navigationBarTitleText": "AI Infra 学习助手",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f7fb",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8a8f99",
+    "selectedColor": "#4f46e5",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "今日主题",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/videos/videos",
+        "text": "视频",
+        "iconPath": "images/tab/video.png",
+        "selectedIconPath": "images/tab/video-active.png"
+      },
+      {
+        "pagePath": "pages/resources/resources",
+        "text": "资料库",
+        "iconPath": "images/tab/book.png",
+        "selectedIconPath": "images/tab/book-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

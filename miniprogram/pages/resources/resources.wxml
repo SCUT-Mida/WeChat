@@ -1,0 +1,46 @@
+<!-- AI Infra 资料库:按分类分组 -->
+<view class="page-wrap">
+  <view wx:if="{{loading}}" class="empty-box">
+    <view class="empty-icon">⏳</view>
+    <view class="empty-text">正在加载资料库...</view>
+  </view>
+
+  <view wx:elif="{{!groups.length}}" class="card empty-box">
+    <view class="empty-icon">📭</view>
+    <view class="empty-text">资料库还是空的</view>
+    <view class="empty-text">点下面按钮初始化 AI Infra 精选资料</view>
+    <button class="btn-primary gen-btn" disabled="{{seeding}}" bindtap="onSeed">一键初始化示例数据</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{searching}}">
+      <view class="search-bar">
+        <input class="search-input" placeholder="搜索资料名称/分类" value="{{keyword}}"
+               bindinput="onSearchInput" confirm-type="search" />
+        <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearSearch">✕</text>
+      </view>
+      <view wx:if="{{!filteredGroups.length}}" class="empty-box">
+        <view class="empty-icon">🔍</view>
+        <view class="empty-text">没有匹配「{{keyword}}」的资料</view>
+      </view>
+    </view>
+
+    <view class="card group-card" wx:for="{{filteredGroups}}" wx:key="category" wx:for-item="group">
+      <view class="group-head">
+        <text class="group-name">{{group.category}}</text>
+        <text class="group-count">{{group.items.length}}</text>
+      </view>
+      <view class="res-item" wx:for="{{group.items}}" wx:key="_id"
+            bindtap="onCopyLink" data-url="{{item.url}}" data-name="{{item.name}}">
+        <view class="res-info">
+          <view class="res-name">{{item.name}}</view>
+          <view class="res-desc">{{item.desc}}</view>
+          <view class="res-url">{{item.url}}</view>
+        </view>
+        <view class="res-copy">复制</view>
+      </view>
+    </view>
+
+    <view class="footer-note">点击任意条目即可复制链接 · 长按可粘贴到浏览器打开</view>
+  </block>
+</view>

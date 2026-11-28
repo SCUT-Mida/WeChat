@@ -1,0 +1,9 @@
+{
+  "name": "generateTopic",
+  "version": "1.0.0",
+  "description": "AI 生成每日学习主题:定时触发/手动触发,优先云开发内置 AI,其次环境变量里的自有 Key,最后内置题库兜底",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

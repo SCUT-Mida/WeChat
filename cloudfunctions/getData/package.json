@@ -1,0 +1,9 @@
+{
+  "name": "getData",
+  "version": "1.0.0",
+  "description": "前端读取数据入口:用服务端身份读集合,避免前端为每个集合单独配置权限",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

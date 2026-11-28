@@ -1,0 +1,34 @@
+<!-- B站视频列表 -->
+<view class="page-wrap">
+  <view class="page-tip">小程序内不能内嵌B站播放器,点击卡片会复制链接,去 B站 App 粘贴即可直达;若为 mp4 直链则直接在下方播放页观看。</view>
+
+  <view wx:if="{{loading}}" class="empty-box">
+    <view class="empty-icon">⏳</view>
+    <view class="empty-text">正在加载视频列表...</view>
+  </view>
+
+  <view wx:elif="{{!list.length}}" class="card empty-box">
+    <view class="empty-icon">📭</view>
+    <view class="empty-text">还没有视频数据</view>
+    <view class="empty-text">点下面按钮初始化 AI Infra 示例数据</view>
+    <button class="btn-primary gen-btn" disabled="{{seeding}}" bindtap="onSeed">一键初始化示例数据</button>
+  </view>
+
+  <block wx:else>
+    <view class="card video-card" wx:for="{{list}}" wx:key="_id"
+          bindtap="onTapVideo" data-item="{{item}}">
+      <view class="video-cover cover-{{(index % 4) + 1}}">
+        <text class="play-icon">▶</text>
+        <text class="cover-tag">{{item.type === 'mp4' ? '在线播放' : 'B站'}}</text>
+      </view>
+      <view class="video-body">
+        <view class="video-title">{{item.title}}</view>
+        <view class="video-desc">{{item.desc}}</view>
+        <view class="video-meta">
+          <text class="channel">{{item.channel}}</text>
+          <text class="kw" wx:for="{{item.keywords}}" wx:for-item="kw" wx:key="*this">#{{kw}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

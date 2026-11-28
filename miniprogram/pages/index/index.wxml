@@ -1,0 +1,78 @@
+<!-- 今日学习主题 -->
+<view class="page-wrap">
+  <!-- 顶部横幅 -->
+  <view class="hero">
+    <view class="hero-date">{{today}}</view>
+    <view class="hero-title">AI Infra 每日 30 分钟</view>
+    <view class="hero-sub">AI 自动生成学习主题 · 每天 8:00 云函数定时更新</view>
+  </view>
+
+  <!-- 模型切换 -->
+  <view class="model-bar" bindtap="onPickModel">
+    <text class="model-label">AI 模型</text>
+    <text class="model-value">{{modelLabel}}</text>
+    <text class="model-arrow">切换 ▾</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="empty-box">
+    <view class="empty-icon">⏳</view>
+    <view class="empty-text">正在读取今日主题...</view>
+  </view>
+
+  <!-- 今日未生成 -->
+  <view wx:elif="{{!topic}}" class="card empty-box">
+    <view class="empty-icon">🤖</view>
+    <view class="empty-text">今天的主题还没有生成</view>
+    <view class="empty-text">点下面按钮,让 AI 现在就出一个</view>
+    <button class="btn-primary gen-btn" disabled="{{generating}}" bindtap="onGenerate">立即生成今日主题</button>
+  </view>
+
+  <!-- 主题卡片 -->
+  <block wx:else>
+    <view class="card topic-card">
+      <view class="tag-row">
+        <text wx:for="{{topic.tags}}" wx:key="*this" class="tag">{{item}}</text>
+        <text class="tag tag-cat">{{topic.category}}</text>
+      </view>
+      <view class="topic-title">{{topic.title}}</view>
+      <view class="topic-summary">{{topic.summary}}</view>
+
+      <view class="task-head">今日任务</view>
+      <view class="task-item" wx:for="{{topic.tasks}}" wx:key="*this">
+        <text class="task-no">{{index + 1}}</text>
+        <text class="task-text">{{item}}</text>
+      </view>
+
+      <view wx:if="{{topic.videoKeywords.length}}" class="kw-block">
+        <view class="task-head">配套 B站搜索</view>
+        <view class="kw-row">
+          <text wx:for="{{topic.videoKeywords}}" wx:key="*this"
+                class="kw-chip" bindtap="onCopyKeyword" data-kw="{{item}}">🔍 {{item}}</text>
+        </view>
+        <view class="kw-tip">点击关键词即复制,去 B站 App 粘贴搜索</view>
+      </view>
+
+      <view class="meta-row">
+        <text class="meta-source">来源:{{sourceText}}</text>
+        <text class="meta-retry" bindtap="onGenerate">{{generating ? 'AI 生成中...' : '换一个主题'}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 快捷入口 -->
+  <view class="entry-row">
+    <view class="entry-card" bindtap="goVideos">
+      <view class="entry-icon">📺</view>
+      <view class="entry-name">B站视频</view>
+      <view class="entry-desc">推理/训练/CUDA 课程</view>
+    </view>
+    <view class="entry-card" bindtap="goResources">
+      <view class="entry-icon">📚</view>
+      <view class="entry-name">资料库</view>
+      <view class="entry-desc">官网/文档/GitHub</view>
+    </view>
+  </view>
+
+  <view class="footer-note">数据存于微信云开发 · 每日 8:00 由定时触发器自动生成</view>
+</view>

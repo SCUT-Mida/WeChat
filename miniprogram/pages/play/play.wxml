@@ -1,0 +1,12 @@
+<!-- 视频播放页(用于 mp4 直链;B站内容请走复制链接) -->
+<view class="page-wrap">
+  <view class="play-title">{{title}}</view>
+  <video wx:if="{{fileUrl}}" id="player" class="player" src="{{fileUrl}}"
+         controls show-center-play-btn enable-progress-gesture
+         object-fit="contain" poster=""></video>
+  <view wx:else class="card empty-box">
+    <view class="empty-icon">📺</view>
+    <view class="empty-text">没有可播放的 mp4 直链</view>
+    <view class="empty-text">B站内容请在视频列表点击卡片复制链接</view>
+  </view>
+</view>
