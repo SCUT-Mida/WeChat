@@ -6,11 +6,10 @@ const SOURCE_MAP = {
 }
 
 // 可切换的模型(与云函数 generateTopic 里 MODELS 白名单一致)
+// 个人版套餐仅支持混元系;升级套餐后可在两处清单里加回 'deepseek-v4.1-flash'
 const MODEL_OPTIONS = [
   { code: 'hy4-flash', label: '混元 hy4-flash(快)' },
-  { code: 'hy4', label: '混元 hy4(更强)' },
-  { code: 'hy3', label: '混元 hy3(上一代)' },
-  { code: 'deepseek-v4.1-flash', label: 'DeepSeek v4.1 Flash' }
+  { code: 'hy4', label: '混元 hy4(更强)' }
 ]
 
 Page({

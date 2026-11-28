@@ -17,8 +17,9 @@ const db = cloud.database()
 const TOPICS = 'topics'
 const CONFIG = 'config'
 
-// 可在小程序端切换的模型(均为「AI 小程序成长计划」免费额度可抵扣的模型)
-const MODELS = ['hy4-flash', 'hy4', 'hy3', 'deepseek-v4.1-flash']
+// 可在小程序端切换的模型(「AI 小程序成长计划」免费额度可抵扣,且当前个人版套餐已开启)
+// 注:个人版套餐仅支持混元系模型;如升级套餐开启了 DeepSeek,把 'deepseek-v4.1-flash' 加回即可
+const MODELS = ['hy4-flash', 'hy4']
 const DEFAULT_MODEL = 'hy4-flash'
 
 // ---------------- 入口 ----------------
@@ -52,15 +53,34 @@ async function todayStr() {
   return d.toISOString().slice(0, 10)
 }
 
+// 集合不存在(-502005 ResourceNotFound)判定:首次使用时优雅降级,不抛原始错误
+function isCollectionMissing(e) {
+  const msg = (e && (e.errMsg || e.message)) || ''
+  return /-502005|ResourceNotFound|not\s?exist/i.test(msg)
+}
+
+async function ensureCollection(name) {
+  try {
+    await db.createCollection(name)
+  } catch (e) { /* 集合已存在,忽略 */ }
+}
+
+// ---------------- 查询今日主题 ----------------
 async function getToday() {
-  const res = await db.collection(TOPICS).where({ date: todayStr() }).limit(1).get()
-  const topic = res.data[0] || null
+  let topic = null
+  try {
+    const res = await db.collection(TOPICS).where({ date: todayStr() }).limit(1).get()
+    topic = res.data[0] || null
+  } catch (e) {
+    if (!isCollectionMissing(e)) throw e // 集合未建 → 视为今日无主题;其他错误照常抛出
+  }
   return { success: true, topic, model: await resolveModel() }
 }
 
 // ---------------- 生成并落库(按 date 幂等更新) ----------------
 async function generateAndSave(explicitModel) {
   const date = todayStr()
+  await ensureCollection(TOPICS) // 首次使用自动建集合,不依赖 seedData
   const model = await resolveModel(explicitModel)
   const recent = await db.collection(TOPICS)
     .orderBy('createdAt', 'desc').limit(7).get()

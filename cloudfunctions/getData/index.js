@@ -25,6 +25,11 @@ exports.main = async (event) => {
       .orderBy('sort', 'asc').limit(100).get()
     return { success: true, list: res.data }
   } catch (e) {
+    const msg = (e && (e.errMsg || e.message)) || ''
+    if (/-502005|ResourceNotFound|not\s?exist/i.test(msg)) {
+      // 集合还没建(首次使用):返回空数据,前端展示带「一键初始化」引导的空状态
+      return name === 'topics' ? { success: true, item: null } : { success: true, list: [] }
+    }
     console.error('getData error', e)
     return { success: false, message: e.message || String(e) }
   }
